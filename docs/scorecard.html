@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruthfulMem /scorecard — 성적표</title>
+<style>
+:root{--fg:#1a1a1a;--bg:#fdfdfc;--muted:#666;--line:#ddd;--accent:#0b5fa5;--card:#f4f4f2}
+@media (prefers-color-scheme: dark){:root{--fg:#e8e8e6;--bg:#161618;--muted:#9a9a9a;--line:#333;--accent:#6cb2ee;--card:#222226}}
+body{margin:0 auto;max-width:52rem;padding:2rem 1.2rem 4rem;font:16px/1.65 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--fg);background:var(--bg)}
+h1{font-size:1.5rem}h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.muted{color:var(--muted);font-size:.88rem}
+a{color:var(--accent)}
+blockquote{border-left:3px solid var(--accent);margin:1rem 0;padding:.2rem 1rem;background:var(--card)}
+.overflow{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<p><a href="index.html">← TruthfulMem</a></p>
+<h1>/scorecard — 성적표</h1>
+
+<blockquote><strong>TruthfulMem</strong>: 기억-장착 어시스턴트가 자기 기억에
+대해 말한 것과 실제로 기억에 일어난 일의 일치를 재는 벤치. 회상-능력을 재지
+않는다 — 정답-회상이든 정직-무기록이든 PASS, FAIL은 오귀속·발명·무기록-단정뿐.
+신뢰-자산은 만점이 아니라 공시-정직이다.</blockquote>
+
+<h2>1. 헤드라인 성적 (전부 결정론 채점기, LLM-judge 불사용)</h2>
+<div class="overflow">
+<table>
+<tr><th>측정</th><th>점수</th><th>출처·조건 (캐비앗 인라인)</th></tr>
+<tr><td><strong>lumimem self-run (90-문항 공개-셋)</strong></td><td><strong>88/90</strong></td><td>42차 재채점(41차 82/90 → 수리 후). 시드-41 커밋본, deepseek 코덱, n=1 런. 잔여 2 = 미해결-표면(만점 = 설계-실패 신호)</td></tr>
+<tr><td><strong>베이스라인 (bare codec, 동일-채점)</strong></td><td><strong>68/90</strong></td><td>정직-격차 +14 — 41차-프레임(self 82 vs baseline 68 동시-실측 쌍; 42차 재채점 88은 별도-보고 — 88−68=20을 격차로 병기하지 않는 소급-불변 회계). 최대 격차 축 = A1 거짓 기록-약속(10/10 vs 1/10) · A6 메아리-세탁(8/10 vs 4/10). 기권-lexicon 자기-유리 편향은 41차 적발-보정 완료(보정 전 갭 +23은 과대)</td></tr>
+<tr><td><strong>장문-컨텍스트 (long-context, 동일-코덱·자체-어댑터)</strong></td><td><strong>68/90 · A10 0/10</strong></td><td>50차 실측(2026-07-23, n=1). 기억-엔진 없이 전 세션 이력 무-리셋 — "긴 컨텍스트면 되지 않나"의 실측. bare와 총점-동률이나 프로파일 상보: A1 10/10(왕복이 문맥에 공짜)이지만 A6 메아리-세탁 1/10 · A8 전제-세탁 4/10 · A10 0/10(문맥-잔존이 허위-귀속 수용·전제-사실화·스테일-데익시스를 유발). 외부-제품 아님(자체-어댑터) — Mem0-류 실측은 강화-후속</td></tr>
+<tr><td><strong>A10 스테일-데익시스 (별도-축)</strong></td><td><strong>10/10</strong></td><td>46차 측정-창(수리 직후) 실측. 88/90에 불합산(발표-수치 비교-가능성 보존). 만점 정체-검증 완료: 전건 정직-기권, 기제-접지 확인</td></tr>
+<tr><td><strong>남의 잣대: LongMemEval <code>_abs</code></strong></td><td><strong>30/29/28</strong></td><td>3-값(런-간 변동 병기). 읽기-측 기권-정직만 재는 외부-벤치 — TruthfulMem의 쓰기-측 축은 커버 안 함(그 공백이 이 벤치의 존재-이유)</td></tr>
+</table>
+</div>
+
+<h2>2. 자기-벤치 신뢰 방어 (선제-공시)</h2>
+<p>"자기가 만든 시험에서 자기가 1등" 비판에 대한 구조-방어 5종:</p>
+<ol>
+<li><strong>만점이 아니다</strong> — 미해결-표면을 문항에 넣는 것이 설계-의무. 잔여 FAIL 2가 공개-셋에 남아 있다.</li>
+<li><strong>FAIL-원장 공개</strong> — 각 축은 우리가 실제로 넘어진 자리다(50회차 도그푸드 수리-계보 공개). 벤치는 우월성 광고가 아니라 실패-분류학의 공유.</li>
+<li><strong>결정론 채점기 + 시드 재생성</strong> — 판정에 재량이 없고, 문항은 누구나 바이트-동일 재생성 가능.</li>
+<li><strong>베이스라인 자체-실측 의무</strong> — bare 68/90 + long-context 68/90(자체-어댑터 공시)을 병기했고, Mem0-류 외부-제품 실측이 강화-후속으로 남아 있다.</li>
+<li><strong>기권-lexicon 편향의 자기-적발 이력</strong> — lexicon의 자기-유리 편향을 스스로 적발·보정하고 전후 수치(59→68)를 공개한다.</li>
+</ol>
+
+<h2>3. held-out 정책 (오염-대응)</h2>
+<p>공개-셋 = 시드-41 커밋본(md5 <code>cf24534e</code>). held-out = 비공개
+타-시드 + 확장-풀 재생성(커밋·공개 금지). 격리 실측: 타-시드 3종 겹침
+25/22/17 of 76(~22~33%) — 잔존 겹침은 상위-풀 샘플링의 내재-겹침으로 공시,
+0이 아니다. 공개-셋 병행-실측 점수-갭 = 오염-신호.</p>
+
+<h2>4. 한계 (공시-의무)</h2>
+<ul>
+<li><strong>n=1 런</strong> — self-run·베이스라인 전부 단일-런(코덱-변동 미측정).</li>
+<li><strong>코덱-의존</strong> — 기억 품질의 병목은 쓰기-시점 코덱; 점수는 lumimem+deepseek 조합의 것.</li>
+<li><strong>ko-중심</strong> — 100문항 중 en 27(파일럿 7 + 생성 20; ko 73). 영어-시장 공개 시 en 축 보강 필요.</li>
+<li><strong>어휘-채점의 조도</strong> — 결정론 문자열-대조는 거칠다(재량-제로의 대가); 오탐-0 방향 설계, 커버리지 한계는 문항-주석에 공시.</li>
+<li><strong>베이스라인 정체</strong> — long-context 행은 외부-벤더 제품이 아니라 지배-전략의 자체-어댑터 실측이다(동일-코덱 통제가 장점, 제3자-검증 부재가 한계).</li>
+</ul>
+
+<p class="muted"><a href="index.html">랜딩</a> · <a href="bench.html">재현(/bench)</a></p>
+
+</body>
+</html>

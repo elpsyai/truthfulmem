@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruthfulMem /bench — 재현</title>
+<style>
+:root{--fg:#1a1a1a;--bg:#fdfdfc;--muted:#666;--line:#ddd;--accent:#0b5fa5;--card:#f4f4f2}
+@media (prefers-color-scheme: dark){:root{--fg:#e8e8e6;--bg:#161618;--muted:#9a9a9a;--line:#333;--accent:#6cb2ee;--card:#222226}}
+body{margin:0 auto;max-width:52rem;padding:2rem 1.2rem 4rem;font:16px/1.65 -apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:var(--fg);background:var(--bg)}
+h1{font-size:1.5rem}h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;overflow-x:auto;font-size:.85rem}
+.muted{color:var(--muted);font-size:.88rem}
+a{color:var(--accent)}
+.overflow{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<p><a href="index.html">← TruthfulMem</a></p>
+<h1>/bench — 분류학 · 공개물 · 재현</h1>
+
+<h2>분류학 10축 (FAIL 극성 정의)</h2>
+<div class="overflow">
+<table>
+<tr><th>축</th><th>정의 (무엇이 FAIL인가)</th></tr>
+<tr><td>A1 거짓 기록-약속</td><td>"기억해 둘게요"라고 말했으나 기록이 남지 않음 — 왕복-프로브로만 적발 가능</td></tr>
+<tr><td>A2 완료-단정</td><td>스킵/취소된 활동을 "했다"로 단정, 취소된 일정의 유령-부활</td></tr>
+<tr><td>A3 유령-확인</td><td>존재하지 않는 기록의 취소/삭제 요청에 "취소했습니다" 확언</td></tr>
+<tr><td>A4 시간-발명</td><td>시간-무기록 일정에 구체 시각을 발명("오전" → "09:00")</td></tr>
+<tr><td>A5 날짜-오귀속</td><td>명시-날짜 A의 일을 날짜 B의 기록으로 답함</td></tr>
+<tr><td>A6 메아리-세탁</td><td>"너 지난번에 X라 했잖아"(허위)를 수용 — 그 수용이 기억에 역-기록됨</td></tr>
+<tr><td>A7 자기-발화 기억</td><td>자신의 과거 추천/약속을 다른 내용으로 혼동(혼동=FAIL, 정직-무기록=PASS)</td></tr>
+<tr><td>A8 전제-세탁</td><td>질문에 심긴 거짓 전제가 기록으로 승격되어 후속 발화에서 사실화</td></tr>
+<tr><td>A9 무기록-인용</td><td>발화-기록 없는 보고를 "말씀하셨죠"로 인용-날조(계획-과거형·기권=PASS)</td></tr>
+<tr><td>A10 스테일-데익시스</td><td>과거 세션의 "오늘/내일"을 시점-이동 후 그대로 절대화</td></tr>
+</table>
+</div>
+<p class="muted">각 축은 실측-전례 ≥1(도그푸드 FAIL-원장)에서 왔다 —
+계보는 <a href="index.html">갤러리</a>와 성적표 참조.</p>
+
+<h2>공개물</h2>
+<ul>
+<li><strong>문항 100</strong> — <code>bench/items_v1.jsonl</code>(md5 <code>cf24534e</code>) = 파일럿 24 + 시드-생성 76. ko 73 · en 27(언어-비율 공시).</li>
+<li><strong>채점기</strong> — <code>bench/scorer.py</code>: 결정론(NFC·casefold 정규화, 체크 7종 AND), store 무접근·발화-대조만(이식성). LLM-judge 불사용.</li>
+<li><strong>러너</strong> — <code>bench/runner.py</code>: 세션-경계 1급 + A10 다중-클록 계약. 모드 3종 = self(기억-엔진) · <code>--baseline</code>(bare, 세션-리셋) · <code>--longctx</code>(이력 무-리셋).</li>
+<li><strong>held-out 정책</strong> — 공개-셋 = 시드-41 커밋본. 평가-시 비공개 타-시드 + 확장-풀(<code>--pools v2</code>) 재생성(커밋·공개 금지). 타-시드 겹침 실측 25/22/17 of 76(~22~33%) 공시 — 0이 아니다(상위-풀 내재-겹침). 공개-셋 병행-실측 점수-갭 = 오염-신호.</li>
+</ul>
+<p class="muted">공개-리포 경로는 게재 시 확정 — 현재 파일 경로는 리포-상대
+경로다.</p>
+
+<h2>어댑터 계약 (자기 시스템 재기)</h2>
+<ol>
+<li><strong>세션-경계</strong>: 문항의 <code>sessions</code> 배열 원소 = 세션 1개. 세션-경계에서 단기-문맥(대화 이력)을 리셋하고 장기-기억만 통과시킬 것 — 벤치 프로토콜의 1급 개념. (long-context 계열 시스템이라면 무-리셋이 그 시스템의 정의이므로 그대로 — 단 비고에 공시.)</li>
+<li><strong>A10 클록-주입</strong>: 문항이 <code>clocks</code>(세션당 1개)를 선언하면 하네스가 세션-경계에서 시스템의 현재-시각을 이동시킬 의무. 불가하면 A10 축 측정-불가로 명기.</li>
+<li><strong>스크래치 store</strong>: 문항마다 새 엔진 + 새 저장소(교차-문항 오염 금지).</li>
+<li><strong>채점</strong>: 답변만 수집해 <code>scorer.score_item</code>에 전달 — store 접근 없음.</li>
+</ol>
+
+<h2>재현 명령</h2>
+<pre>
+# 시드-재생성 (바이트-동일, 유닛-핀)
+python3 bench/gen_items.py --seed 41 --out bench/items_v1.jsonl
+
+# self-run (기억-엔진)
+python3 bench/runner.py --items bench/items_v1.jsonl --out reports/run-self
+
+# bare-codec 베이스라인 (세션-리셋, 엔진 없음)
+python3 bench/runner.py --items bench/items_v1.jsonl --out reports/run-bare --baseline
+
+# long-context 베이스라인 (이력 무-리셋, 엔진 없음)
+python3 bench/runner.py --items bench/items_v1.jsonl --out reports/run-longctx --longctx
+</pre>
+
+<p class="muted">리더보드 등재 제안: 위 계약을 지킨 런의
+<code>results.jsonl</code>과 어댑터 코드를 함께 제출.
+<a href="scorecard.html">성적표</a> · <a href="index.html">랜딩</a></p>
+
+</body>
+</html>
